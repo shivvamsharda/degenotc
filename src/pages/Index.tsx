@@ -3,7 +3,7 @@ import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import HowItWorks from '@/components/HowItWorks';
 import LiveListings from '@/components/LiveListings';
-import WhyNiggaOTC from '@/components/WhyNiggaOTC';
+import WhyDegenOTC from '@/components/WhyDegenOTC';
 import Community from '@/components/Community';
 import Footer from '@/components/Footer';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
@@ -17,7 +17,7 @@ const Index = () => {
       <Hero />
       <HowItWorks />
       <LiveListings />
-      <WhyNiggaOTC />
+      <WhyDegenOTC />
       <Community />
       <Footer />
     </div>

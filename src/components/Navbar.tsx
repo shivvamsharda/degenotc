@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { WalletButton } from './WalletButton';
@@ -14,38 +13,36 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/60 backdrop-blur-xl border-b border-border/30">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-xl border-b border-neon-green/20 distressed-texture">
       <div className="container mx-auto px-6">
         <div className="flex items-center justify-between h-20">
-          
-          {/* Logo - refined */}
+
+          {/* Logo with neon glow */}
           <div className="flex items-center">
-            <a href="/" className="flex items-center space-x-2">
-              <img 
-                src="https://ebmiuqrdzzdliupgcqsy.supabase.co/storage/v1/object/public/logos//memeotc_logo%20(1).png" 
-                alt="NiggaOTC Logo" 
-                className="h-16 w-16"
+            <a href="/" className="flex items-center space-x-3 group">
+              <img
+                src="https://ebmiuqrdzzdliupgcqsy.supabase.co/storage/v1/object/public/logos/Degen_OTC_Web.png"
+                alt="Degen OTC Logo"
+                className="h-14 w-auto transition-all duration-150 group-hover:drop-shadow-[0_0_15px_hsl(var(--neon-green))]"
               />
-              <span className="text-2xl font-bold" style={{ color: '#a37eef' }}>
-                NiggaOTC
-              </span>
             </a>
           </div>
 
-          {/* Desktop Navigation - cleaner spacing */}
+          {/* Desktop Navigation - Neon style */}
           <div className="hidden lg:flex items-center space-x-8">
             {navItems.map((item) => (
               <a
                 key={item.name}
                 href={item.href}
-                className="text-muted-foreground hover:text-foreground transition-all duration-200 font-medium text-sm tracking-wide"
+                className="text-off-white hover:text-neon-green transition-all duration-150 font-teko font-medium text-lg tracking-wide uppercase relative group"
               >
                 {item.name}
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-neon-green group-hover:w-full transition-all duration-150 shadow-glow-neon"></span>
               </a>
             ))}
           </div>
 
-          {/* Desktop CTA - replaced with WalletButton */}
+          {/* Desktop CTA */}
           <div className="hidden lg:block">
             <WalletButton />
           </div>
@@ -53,7 +50,7 @@ const Navbar = () => {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2 rounded-lg hover:bg-muted/50 transition-colors"
+            className="lg:hidden p-2 rounded-lg border-2 border-neon-green text-neon-green hover:bg-neon-green hover:text-black transition-all duration-150"
           >
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -61,13 +58,13 @@ const Navbar = () => {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="lg:hidden py-6 border-t border-border/30">
+          <div className="lg:hidden py-6 border-t border-neon-green/30">
             <div className="flex flex-col space-y-4">
               {navItems.map((item) => (
                 <a
                   key={item.name}
                   href={item.href}
-                  className="text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium py-2"
+                  className="text-off-white hover:text-neon-green transition-all duration-150 font-teko font-medium text-xl py-2 uppercase"
                   onClick={() => setIsOpen(false)}
                 >
                   {item.name}

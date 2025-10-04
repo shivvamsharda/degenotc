@@ -1,4 +1,4 @@
-# NiggaOTC Project Overview
+# Degen OTC Project Overview
 
 ## Vision
 - Deliver a Solana-first OTC trading desk focused on memecoins with escrow-backed settlement.
