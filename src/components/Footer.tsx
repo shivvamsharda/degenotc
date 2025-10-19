@@ -13,8 +13,8 @@ const Footer = () => {
     {
       title: "Community",
       links: [
-        { name: "Telegram", href: "http://t.me/degenmarkets" },
-        { name: "Twitter", href: "https://x.com/degenmarkets" }
+        { name: "Telegram", href: "http://t.me/degenotc" },
+        { name: "Twitter", href: "https://x.com/degenotc" }
       ]
     }
   ];
@@ -44,14 +44,14 @@ const Footer = () => {
             {/* Social Links */}
             <div className="flex items-center gap-3">
               <a
-                href="https://x.com/degenmarkets"
+                href="https://x.com/degenotc"
                 className="w-10 h-10 rounded-full bg-secondary border border-border text-muted-foreground hover:text-primary hover:border-primary transition-smooth flex items-center justify-center hover-lift"
                 aria-label="Follow on Twitter"
               >
                 <Twitter className="w-5 h-5" />
               </a>
               <a
-                href="http://t.me/degenmarkets"
+                href="http://t.me/degenotc"
                 className="w-10 h-10 rounded-full bg-secondary border border-border text-muted-foreground hover:text-primary hover:border-primary transition-smooth flex items-center justify-center hover-lift"
                 aria-label="Join Telegram"
               >

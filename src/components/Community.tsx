@@ -5,14 +5,14 @@ const Community = () => {
     {
       icon: Twitter,
       name: "Twitter",
-      handle: "@degenmarkets",
-      link: "https://x.com/degenmarkets"
+      handle: "@degenotc",
+      link: "https://x.com/degenotc"
     },
     {
       icon: Send,
       name: "Telegram",
-      handle: "t.me/degenmarkets",
-      link: "http://t.me/degenmarkets"
+      handle: "t.me/degenotc",
+      link: "http://t.me/degenotc"
     }
   ];
 

@@ -75,7 +75,7 @@ const Hero = () => {
           {/* Social Media Links */}
           <div className="flex justify-center items-center gap-6 pt-12">
             <a
-              href="https://x.com/degenmarkets"
+              href="https://x.com/degenotc"
               target="_blank"
               rel="noopener noreferrer"
               className="group p-3 rounded-full bg-card border border-border text-muted-foreground hover:text-primary hover:border-primary transition-smooth hover-lift"
@@ -84,7 +84,7 @@ const Hero = () => {
             </a>
 
             <a
-              href="http://t.me/degenmarkets"
+              href="http://t.me/degenotc"
               target="_blank"
               rel="noopener noreferrer"
               className="group p-3 rounded-full bg-card border border-border text-muted-foreground hover:text-primary hover:border-primary transition-smooth hover-lift"
