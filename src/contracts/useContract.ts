@@ -251,7 +251,31 @@ export const useContract = () => {
         console.log("Deal stored in database successfully");
       } catch (dbError) {
         console.error("Failed to store deal in database:", dbError);
-        // Don't throw - blockchain transaction succeeded
+
+        // Check for specific database errors that indicate schema issues
+        const errorMessage = dbError instanceof Error ? dbError.message : String(dbError);
+
+        if (errorMessage.includes('column') && errorMessage.includes('does not exist')) {
+          // This is a schema issue - warn the user but don't fail the transaction
+          toast({
+            title: "Database Schema Issue",
+            description: "The deal was created on-chain but failed to save in the database. Please contact support with transaction signature: " + tx,
+            variant: "destructive",
+          });
+        } else if (errorMessage.includes('duplicate key') || errorMessage.includes('23505')) {
+          // Deal already exists - this is fine
+          console.log("Deal already exists in database");
+        } else {
+          // Other database errors - warn but don't fail
+          toast({
+            title: "Database Warning",
+            description: "The deal was created on-chain but there was an issue saving to the database. Transaction: " + tx,
+            variant: "destructive",
+          });
+        }
+
+        // Don't throw the error to avoid failing the transaction
+        // The smart contract succeeded, so the deal exists on-chain
       }
 
       toast({

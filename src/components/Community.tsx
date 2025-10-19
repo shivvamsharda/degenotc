@@ -5,32 +5,30 @@ const Community = () => {
     {
       icon: Twitter,
       name: "Twitter",
-      handle: "@degenotc",
-      color: "neon-green",
-      link: "https://x.com/degenotc"
+      handle: "@degenmarkets",
+      link: "https://x.com/degenmarkets"
     },
     {
       icon: Send,
       name: "Telegram",
-      handle: "t.me/degenotc",
-      color: "gold",
-      link: "http://t.me/degenotc"
+      handle: "t.me/degenmarkets",
+      link: "http://t.me/degenmarkets"
     }
   ];
 
   return (
-    <section className="py-32 relative bg-black">
-      {/* Chaotic background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-neon-green/10 via-transparent to-orange/10" />
+    <section className="py-32 relative bg-background">
+      {/* Subtle background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5" />
 
       <div className="container mx-auto px-6 relative">
 
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-20 animate-on-scroll">
-          <h2 className="text-5xl md:text-6xl lg:text-7xl font-bebas font-bold mb-6 uppercase tracking-tight">
-            Join the <span className="gradient-text-meme">Degens</span>
+        <div className="text-center max-w-4xl mx-auto mb-20 animate-on-scroll">
+          <h2 className="text-5xl md:text-6xl lg:text-7xl font-serif font-bold mb-6 tracking-tight">
+            Join the <span className="gradient-text-primary">Degens</span>
           </h2>
-          <p className="text-xl md:text-2xl text-off-white leading-relaxed font-teko">
+          <p className="text-xl md:text-2xl text-gray-300 leading-relaxed font-serif">
             Connect with the most active memecoin trading community on Solana.
           </p>
         </div>
@@ -39,27 +37,26 @@ const Community = () => {
         <div className="grid md:grid-cols-2 gap-8 mb-20">
           {socials.map((social, index) => {
             const Icon = social.icon;
-            const bgColor = social.color === "neon-green" ? "bg-neon-green" : "bg-gold";
             return (
               <a
                 key={index}
                 href={social.link}
-                className="bg-near-black border-2 border-neon-green p-12 text-center group cursor-pointer animate-on-scroll hover:border-neon-green-bright hover:shadow-glow-neon transition-all duration-150"
+                className="card-elevated rounded-xl p-12 text-center group cursor-pointer animate-on-scroll hover-lift"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
                 <div className="flex flex-col items-center space-y-6">
-                  <div className={`w-24 h-24 ${bgColor} p-6 group-hover:scale-110 transition-transform duration-150 border-2 border-black`}>
-                    <Icon className="w-full h-full text-black" />
+                  <div className="w-20 h-20 bg-primary/10 p-4 group-hover:scale-110 transition-smooth rounded-xl">
+                    <Icon className="w-full h-full text-primary" />
                   </div>
 
                   <div>
-                    <h3 className="text-3xl font-bebas font-bold text-white uppercase tracking-wider">
+                    <h3 className="text-3xl font-serif font-bold text-foreground">
                       {social.name}
                     </h3>
-                    <p className="text-off-white mt-2 font-teko text-xl">{social.handle}</p>
+                    <p className="text-gray-400 mt-2 font-serif text-xl">{social.handle}</p>
                   </div>
 
-                  <div className="flex items-center gap-2 text-lg text-neon-green group-hover:text-gold transition-colors font-teko uppercase">
+                  <div className="flex items-center gap-2 text-lg text-primary group-hover:text-accent transition-smooth font-serif">
                     Join Community
                     <ExternalLink className="w-5 h-5" />
                   </div>
@@ -71,21 +68,21 @@ const Community = () => {
 
         {/* Community Stats */}
         <div className="grid lg:grid-cols-2 gap-8 mb-20">
-          <div className="bg-near-black border-2 border-orange p-12 animate-on-scroll text-center">
-            <h3 className="text-3xl font-bebas font-bold mb-6 gradient-text-meme uppercase">
+          <div className="card-elevated rounded-xl p-12 animate-on-scroll text-center">
+            <h3 className="text-3xl font-serif font-bold mb-6 gradient-text-primary">
               Most Traded Tokens
             </h3>
-            <div className="text-off-white font-teko">
+            <div className="text-gray-400 font-serif">
               <p className="text-2xl mb-2">Coming Soon</p>
               <p className="text-lg">Real trading data will appear here once the platform goes live</p>
             </div>
           </div>
 
-          <div className="bg-near-black border-2 border-gold p-12 animate-on-scroll text-center">
-            <h3 className="text-3xl font-bebas font-bold mb-6 gradient-text-primary uppercase">
+          <div className="card-elevated rounded-xl p-12 animate-on-scroll text-center">
+            <h3 className="text-3xl font-serif font-bold mb-6 gradient-text-primary">
               Biggest OTC Buys
             </h3>
-            <div className="text-off-white font-teko">
+            <div className="text-gray-400 font-serif">
               <p className="text-2xl mb-2">Coming Soon</p>
               <p className="text-lg">Top traders will be featured here once deals are completed</p>
             </div>
@@ -94,12 +91,14 @@ const Community = () => {
 
         {/* Footer Quote */}
         <div className="text-center animate-on-scroll">
-          <blockquote className="text-3xl md:text-4xl font-bebas font-bold mb-6 uppercase tracking-wide">
-            "Built on <span className="gradient-text-primary">Solana</span>.
-            Fuelled by <span className="gradient-text-meme">Degens</span>.
-            Powered by <span className="gradient-text-accent">you</span>."
+          <blockquote className="text-3xl md:text-4xl font-serif font-bold mb-6 tracking-wide text-gray-300">
+            "Built on <span className="text-primary">Solana</span>.
+            <br />
+            Fuelled by <span className="text-accent">Degens</span>.
+            <br />
+            Powered by <span className="text-warning">you</span>."
           </blockquote>
-          <p className="text-off-white font-teko text-xl">— The Degen OTC Team</p>
+          <p className="text-gray-400 font-serif text-xl mt-4">— The DegenMarkets Team</p>
         </div>
       </div>
     </section>

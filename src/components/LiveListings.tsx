@@ -63,21 +63,21 @@ const LiveListings = () => {
   };
 
   return (
-    <section className="py-32 relative">
+    <section className="py-32 relative bg-secondary/10">
       <div className="container mx-auto px-6">
-        
+
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-20 animate-on-scroll">
-          <h2 className="text-4xl md:text-6xl font-bold mb-6">
-            Live <span className="gradient-text-accent">OTC Listings</span>
+          <h2 className="text-4xl md:text-6xl font-serif font-bold mb-6 tracking-tight">
+            Live <span className="gradient-text-primary">OTC Listings</span>
           </h2>
-          <p className="text-xl text-muted-foreground leading-relaxed">
+          <p className="text-xl text-gray-300 leading-relaxed font-serif">
             Real-time peer-to-peer deals happening now. Join the action.
           </p>
         </div>
 
         {/* Listings Table */}
-        <div className="card-glow rounded-2xl p-6 mb-12 animate-on-scroll">
+        <div className="card-elevated rounded-xl p-6 mb-12 animate-on-scroll">
           <ScrollArea className="h-80">
             <Table>
               <TableHeader>

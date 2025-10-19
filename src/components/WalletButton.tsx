@@ -31,7 +31,7 @@ export const WalletButton = () => {
       const adaptedWallet = createSolanaWalletAdapter(wallet as any)
       await supabase.auth.signInWithWeb3({
         chain: 'solana',
-        statement: 'I accept the Terms of Service for Degen OTC',
+        statement: 'I accept the Terms of Service for DegenMarkets',
         wallet: adaptedWallet as any,
       })
     } catch (error) {

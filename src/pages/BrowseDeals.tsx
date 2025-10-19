@@ -245,7 +245,7 @@ const BrowseDeals = () => {
         </div>
 
         {visibleDeals.length === 0 ? (
-          <Card className="text-center py-12">
+          <div className="card-elevated rounded-xl text-center py-12">
             <CardContent>
               <Coins className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
               <h3 className="text-lg font-semibold mb-2">No Open Deals</h3>
@@ -256,11 +256,11 @@ const BrowseDeals = () => {
                 Create the First Deal
               </Button>
             </CardContent>
-          </Card>
+          </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {visibleDeals.map((deal) => (
-              <Card key={deal.dealId} className="hover:shadow-lg transition-shadow">
+              <Card key={deal.dealId} className="card-elevated hover-lift">
                 <CardHeader>
                   <div className="flex items-center justify-between min-w-0">
                     <CardTitle className="text-lg truncate min-w-0">

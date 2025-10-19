@@ -255,30 +255,28 @@ console.log("Requested token:", requestedTokenData.symbol, "with mint:", request
 
           {/* Transaction Status */}
           {txState.step !== 'idle' && (
-            <Card className="mb-6">
-              <CardContent className="p-4">
-                <div className="flex items-center gap-3">
-                  {getStepIcon()}
-                  <div className="flex-1">
-                    <p className={`text-sm font-medium ${
-                      txState.step === 'complete' ? 'text-green-700' :
-                      txState.step === 'error' ? 'text-red-700' : 
-                      'text-blue-700'
-                    }`}>
-                      {getStepMessage()}
+            <div className="card-elevated rounded-xl p-4 mb-6 animate-slide-in-up">
+              <div className="flex items-center gap-3">
+                {getStepIcon()}
+                <div className="flex-1">
+                  <p className={`text-sm font-medium ${
+                    txState.step === 'complete' ? 'text-success' :
+                    txState.step === 'error' ? 'text-destructive' :
+                    'text-primary'
+                  }`}>
+                    {getStepMessage()}
+                  </p>
+                  {txState.signature && (
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Signature: {txState.signature.slice(0, 20)}...
                     </p>
-                    {txState.signature && (
-                      <p className="text-xs text-muted-foreground mt-1">
-                        Signature: {txState.signature.slice(0, 20)}...
-                      </p>
-                    )}
-                  </div>
+                  )}
                 </div>
-              </CardContent>
-            </Card>
+              </div>
+            </div>
           )}
 
-          <Card>
+          <div className="card-elevated rounded-xl">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Coins className="w-5 h-5" />
@@ -425,7 +423,7 @@ console.log("Requested token:", requestedTokenData.symbol, "with mint:", request
                 )}
               </form>
             </CardContent>
-          </Card>
+          </div>
         </div>
       </div>
     </div>
